@@ -1,0 +1,359 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Morphological Operations Code Reference</title>
+    <!-- Load Tailwind CSS from CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Configure Tailwind theme for modern look -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'primary-dark': '#111827',
+                        'secondary-dark': '#1F2937',
+                        'code-bg': '#0F172A',
+                        'accent-blue': '#3B82F6',
+                        'accent-green': '#10B981',
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        mono: ['Fira Code', 'monospace'],
+                    },
+                }
+            }
+        }
+    </script>
+    <!-- Inter Font -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+    <style>
+        /* Custom styles for code block appearance */
+        pre {
+            white-space: pre-wrap; /* Allows wrapping on long lines */
+            word-break: break-all;
+        }
+    </style>
+</head>
+<body class="bg-primary-dark text-gray-100 font-sans min-h-screen p-4 md:p-8">
+
+    <!-- Main Content Container -->
+    <div class="max-w-6xl mx-auto">
+        <header class="text-center py-10 mb-12 border-b border-gray-700">
+            <h1 class="text-5xl md:text-6xl font-extrabold text-transparent bg-clip-text bg-gradient-to-r from-accent-blue to-blue-300">
+                Morphological Operations
+            </h1>
+            <p class="mt-4 text-xl text-gray-400">Essential Python snippets for Thinning and Thickening.</p>
+        </header>
+
+        <!-- Code Snippets Section -->
+        <section id="code-snippets" class="space-y-10">
+
+            <!-- Code Block Component 1: Morphological Thinning -->
+            <div class="bg-secondary-dark p-6 rounded-xl shadow-2xl transition duration-300 hover:ring-2 hover:ring-accent-blue/50">
+                <div class="flex justify-between items-start mb-4">
+                    <h3 class="text-2xl font-bold text-accent-blue">1. Morphological Thinning (Skeletonization)</h3>
+                    <button onclick="copyCode('code-thinning', this)" class="copy-btn bg-accent-blue hover:bg-blue-600 text-white font-medium py-2 px-4 rounded-lg transition duration-200 shadow-lg flex items-center">
+                        <!-- Copy Icon (lucide-react style) -->
+                        <svg class="w-5 h-5 inline mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7v4a1 1 0 001 1h5m-5-4v4m0 0a1 1 0 01-1 1H3a1 1 0 01-1-1V7a1 1 0 011-1h4a1 1 0 011 1zM16 7h4a1 1 0 011 1v12a1 1 0 01-1 1h-4a1 1 0 01-1-1V8a1 1 0 011-1z"></path></svg>
+                        Copy Code
+                    </button>
+                </div>
+                <pre id="code-thinning" class="bg-code-bg p-4 rounded-lg overflow-x-auto text-sm font-mono text-accent-green shadow-inner">
+import cv2
+import numpy as np
+from matplotlib import pyplot as plt
+
+# Load image (ensure 'binary_image8.png' is in the same directory or replace with a full path)
+img = cv2.imread('binary_image8.png', 0)
+_, binary = cv2.threshold(img, 127, 255, cv2.THRESH_BINARY)
+
+# Thinning (requires opencv-contrib-python for cv2.ximgproc)
+thinned = cv2.ximgproc.thinning(binary)
+
+# Show results
+plt.subplot(1,2,1), plt.imshow(binary, cmap='gray'), plt.title('Original')
+plt.subplot(1,2,2), plt.imshow(thinned, cmap='gray'), plt.title('Thinned')
+plt.show()</pre>
+            </div>
+
+            <!-- Code Block Component 2: Morphological Thickening -->
+            <div class="bg-secondary-dark p-6 rounded-xl shadow-2xl transition duration-300 hover:ring-2 hover:ring-accent-blue/50">
+                <div class="flex justify-between items-start mb-4">
+                    <h3 class="text-2xl font-bold text-accent-blue">2. Morphological Thickening (using Dilation)</h3>
+                    <button onclick="copyCode('code-thickening', this)" class="copy-btn bg-accent-blue hover:bg-blue-600 text-white font-medium py-2 px-4 rounded-lg transition duration-200 shadow-lg flex items-center">
+                        <svg class="w-5 h-5 inline mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7v4a1 1 0 001 1h5m-5-4v4m0 0a1 1 0 01-1 1H3a1 1 0 01-1-1V7a1 1 0 011-1h4a1 1 0 011 1zM16 7h4a1 1 0 011 1v12a1 1 0 01-1 1h-4a1 1 0 01-1-1V8a1 1 0 011-1z"></path></svg>
+                        Copy Code
+                    </button>
+                </div>
+                <pre id="code-thickening" class="bg-code-bg p-4 rounded-lg overflow-x-auto text-sm font-mono text-accent-green shadow-inner">
+import cv2
+import numpy as np
+from skimage import io
+import matplotlib.pyplot as plt
+
+# Load image
+img = io.imread('dip1.png.png', as_gray=True)
+binary = (img > 0.5).astype(np.uint8) * 255 # Convert to binary (0 and 255)
+
+# Structuring element (kernel)
+kernel = np.ones((3,3), np.uint8)
+
+# Thickening (Dilation)
+thickened = cv2.dilate(binary, kernel, iterations=1)
+
+# Show results
+plt.subplot(1,2,1), plt.imshow(binary, cmap='gray'), plt.title('Original')
+plt.subplot(1,2,2), plt.imshow(thickened, cmap='gray'), plt.title('Thickened')
+plt.show()</pre>
+            </div>
+
+            <!-- Code Block Component 3: Thinning then Thickening -->
+            <div class="bg-secondary-dark p-6 rounded-xl shadow-2xl transition duration-300 hover:ring-2 hover:ring-accent-blue/50">
+                <div class="flex justify-between items-start mb-4">
+                    <h3 class="text-2xl font-bold text-accent-blue">3. Thinning then Thickening (Structure Enhancement)</h3>
+                    <button onclick="copyCode('code-thin-then-thick', this)" class="copy-btn bg-accent-blue hover:bg-blue-600 text-white font-medium py-2 px-4 rounded-lg transition duration-200 shadow-lg flex items-center">
+                        <svg class="w-5 h-5 inline mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7v4a1 1 0 001 1h5m-5-4v4m0 0a1 1 0 01-1 1H3a1 1 0 01-1-1V7a1 1 0 011-1h4a1 1 0 011 1zM16 7h4a1 1 0 011 1v12a1 1 0 01-1 1h-4a1 1 0 01-1-1V8a1 1 0 011-1z"></path></svg>
+                        Copy Code
+                    </button>
+                </div>
+                <pre id="code-thin-then-thick" class="bg-code-bg p-4 rounded-lg overflow-x-auto text-sm font-mono text-accent-green shadow-inner">
+from skimage.morphology import skeletonize
+from skimage import io
+import cv2
+import numpy as np
+import matplotlib.pyplot as plt
+
+# Load the image (grayscale)
+img = io.imread('dip1.png.png', as_gray=True)
+
+# Convert to binary (0 or 1)
+binary = img > 0.5
+
+# Step 1: Thinning (Skeletonization)
+skeleton = skeletonize(binary)
+
+# Step 2: Thickening (Dilation on the skeleton)
+skeleton_uint8 = (skeleton * 255).astype(np.uint8) # Convert for OpenCV
+kernel = np.ones((3,3), np.uint8)
+thickened = cv2.dilate(skeleton_uint8, kernel, iterations=1)
+
+# Display all results
+plt.figure(figsize=(12, 4))
+plt.subplot(1, 3, 1)
+plt.imshow(binary, cmap='gray')
+plt.title('Original')
+
+plt.subplot(1, 3, 2)
+plt.imshow(skeleton, cmap='gray')
+plt.title('After Thinning (Skeleton)')
+
+plt.subplot(1, 3, 3)
+plt.imshow(thickened, cmap='gray')
+plt.title('After Thickening (Enhanced Structure)')
+
+plt.tight_layout()
+plt.show()</pre>
+            </div>
+
+            <!-- Code Block Component 4: Thickening then Thinning -->
+            <div class="bg-secondary-dark p-6 rounded-xl shadow-2xl transition duration-300 hover:ring-2 hover:ring-accent-blue/50">
+                <div class="flex justify-between items-start mb-4">
+                    <h3 class="text-2xl font-bold text-accent-blue">4. Thickening then Thinning (Noise Reduction and Skeletonization)</h3>
+                    <button onclick="copyCode('code-thick-then-thin', this)" class="copy-btn bg-accent-blue hover:bg-blue-600 text-white font-medium py-2 px-4 rounded-lg transition duration-200 shadow-lg flex items-center">
+                        <svg class="w-5 h-5 inline mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7v4a1 1 0 001 1h5m-5-4v4m0 0a1 1 0 01-1 1H3a1 1 0 01-1-1V7a1 1 0 011-1h4a1 1 0 011 1zM16 7h4a1 1 0 011 1v12a1 1 0 01-1 1h-4a1 1 0 01-1-1V8a1 1 0 011-1z"></path></svg>
+                        Copy Code
+                    </button>
+                </div>
+                <pre id="code-thick-then-thin" class="bg-code-bg p-4 rounded-lg overflow-x-auto text-sm font-mono text-accent-green shadow-inner">
+import cv2
+import numpy as np
+from skimage.morphology import skeletonize
+from skimage import io
+import matplotlib.pyplot as plt
+
+# Load the image (grayscale)
+img = io.imread('dip1.png', as_gray=True)
+
+# Convert to binary (0 or 1)
+binary = img > 0.5
+
+# Step 1: Thickening (Dilation)
+binary_uint8 = (binary * 255).astype(np.uint8) # Convert for OpenCV
+kernel = np.ones((3,3), np.uint8)
+thickened = cv2.dilate(binary_uint8, kernel, iterations=1)
+
+# Step 2: Thinning (Skeletonization on thickened image)
+thickened_binary = thickened > 0 # Convert to boolean for skeletonize
+skeleton = skeletonize(thickened_binary)
+
+# Display all results
+plt.figure(figsize=(12, 4))
+plt.subplot(1, 3, 1)
+plt.imshow(binary, cmap='gray')
+plt.title('Original')
+
+plt.subplot(1, 3, 2)
+plt.imshow(thickened, cmap='gray')
+plt.title('After Thickening (Expanded Structure)')
+
+plt.subplot(1, 3, 3)
+plt.imshow(skeleton, cmap='gray')
+plt.title('After Thinning (Simplified Skeleton)')
+
+plt.tight_layout()
+plt.show()</pre>
+            </div>
+
+        </section>
+
+        <!-- Image Examples Section -->
+        <section id="image-examples" class="mt-16 pt-10 border-t border-gray-700">
+            <h2 class="text-4xl font-bold mb-8 text-blue-400">Example Use Cases</h2>
+            <div class="grid md:grid-cols-2 gap-8">
+                
+                <!-- Human Image Example -->
+                <div class="bg-secondary-dark p-6 rounded-xl shadow-xl">
+                    <h3 class="text-xl font-semibold mb-4 text-gray-200">Human Silhouette (Thinning for Feature Extraction)</h3>
+                    <!-- Placeholder image - replace the URL with your actual image path -->
+                    <img id="human-image" src="binary_image8.png" alt="Human Silhouette Example" class="w-full h-auto rounded-lg object-cover mb-4 ring-1 ring-gray-600">
+                    <p class="text-gray-400 mb-4">Thinning is often used on human silhouettes to obtain the skeleton, useful in pose estimation and recognition.</p>
+                    <a href="#" download="human_example.png" class="bg-accent-green hover:bg-green-600 text-white font-medium py-2 px-4 rounded-lg transition duration-200 shadow-md inline-flex items-center">
+                         <!-- Download Icon -->
+                        <svg class="w-5 h-5 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"></path></svg>
+                        Download Image
+                    </a>
+                </div>
+
+                <!-- Leaf Image Example -->
+                <div class="bg-secondary-dark p-6 rounded-xl shadow-xl">
+                    <h3 class="text-xl font-semibold mb-4 text-gray-200">Leaf Veins (Thinning for Structure Analysis)</h3>
+                     <!-- Placeholder image - replace the URL with your actual image path -->
+                    <img id="leaf-image" src="binary_image7.png" alt="Leaf Veins Example" class="w-full h-auto rounded-lg object-cover mb-4 ring-1 ring-gray-600">
+                    <p class="text-gray-400 mb-4">Leaf images benefit from thinning to isolate the vein structure for classification and botanical studies.</p>
+                    <a href="#" download="leaf_example.png" class="bg-accent-green hover:bg-green-600 text-white font-medium py-2 px-4 rounded-lg transition duration-200 shadow-md inline-flex items-center">
+                        <!-- Download Icon -->
+                        <svg class="w-5 h-5 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"></path></svg>
+                        Download Image
+                    </a>
+                </div>
+            </div>
+        </section>
+
+
+        <!-- Contact Us Section -->
+        <section id="contact-us" class="mt-20 pt-10 border-t border-gray-700 text-center">
+            <h2 class="text-4xl font-bold mb-10 text-blue-400">Contact The Team</h2>
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-8">
+                
+                <!-- Team Member 1 -->
+                <div class="flex flex-col items-center p-4 bg-secondary-dark rounded-xl shadow-xl">
+                    <img src="WhatsApp Image 2025-09-07 at 14.27.33_c7e4645d.jpg" alt="Vighnesh Profile" class="w-24 h-24 rounded-full object-cover mb-4 ring-4 ring-accent-blue transition hover:ring-blue-500/80">
+                    <p class="text-lg font-semibold mb-2">Vighnesh Poojary</p>
+                    <a href="https://www.linkedin.com/in/vighnesh-poojary-006b65329?utm_source=share&utm_campaign=share_via&utm_content=profile&utm_medium=android_app" target="_blank" class="text-accent-blue hover:text-blue-300 transition duration-200 flex items-center font-medium">
+                        <!-- LinkedIn SVG -->
+                        <svg class="w-5 h-5 mr-1" fill="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M22.23 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.46c.98 0 1.77-.77 1.77-1.73V1.73C24 .77 23.21 0 22.23 0zM7.27 20.93H3.01V9.59h4.26v11.34zM5.14 7.9c-1.38 0-2.28-.96-2.28-2.18s.9-.96 2.32-.96c1.42 0 2.29.96 2.29 2.18 0 1.22-.87 2.18-2.33 2.18zM20.93 20.93h-4.26v-5.6c0-1.34-.48-2.26-1.68-2.26-1.19 0-1.89.84-2.2 1.66-.11.29-.14.69-.14 1.09v5.11H8.38s.05-10.3 0-11.34h4.26v1.86c.55-.9 1.48-1.78 3.84-1.78 2.79 0 4.88 1.83 4.88 5.76v5.5H20.93z"/></svg>
+                        LinkedIn
+                    </a>
+                </div>
+
+                <!-- Team Member 2 -->
+                <div class="flex flex-col items-center p-4 bg-secondary-dark rounded-xl shadow-xl">
+                    <img src="WhatsApp Image 2025-11-09 at 21.42.05_1039d06b.jpg" alt="Vaibhav Profile" class="w-24 h-24 rounded-full object-cover mb-4 ring-4 ring-accent-blue transition hover:ring-blue-500/80">
+                    <p class="text-lg font-semibold mb-2">Vaibhav Poojary</p>
+                    <a href="https://www.linkedin.com/in/vaibhav-poojary-8971s?utm_source=share&utm_campaign=share_via&utm_content=profile&utm_medium=android_app" target="_blank" class="text-accent-blue hover:text-blue-300 transition duration-200 flex items-center font-medium">
+                        <svg class="w-5 h-5 mr-1" fill="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M22.23 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.46c.98 0 1.77-.77 1.77-1.73V1.73C24 .77 23.21 0 22.23 0zM7.27 20.93H3.01V9.59h4.26v11.34zM5.14 7.9c-1.38 0-2.28-.96-2.28-2.18s.9-.96 2.32-.96c1.42 0 2.29.96 2.29 2.18 0 1.22-.87 2.18-2.33 2.18zM20.93 20.93h-4.26v-5.6c0-1.34-.48-2.26-1.68-2.26-1.19 0-1.89.84-2.2 1.66-.11.29-.14.69-.14 1.09v5.11H8.38s.05-10.3 0-11.34h4.26v1.86c.55-.9 1.48-1.78 3.84-1.78 2.79 0 4.88 1.83 4.88 5.76v5.5H20.93z"/></svg>
+                        LinkedIn
+                    </a>
+                </div>
+                
+                <!-- Team Member 3 -->
+                <div class="flex flex-col items-center p-4 bg-secondary-dark rounded-xl shadow-xl">
+                    <img src="https://placehold.co/100x100/3B82F6/ffffff?text=SJ" alt="Sanath Profile" class="w-24 h-24 rounded-full object-cover mb-4 ring-4 ring-accent-blue transition hover:ring-blue-500/80">
+                    <p class="text-lg font-semibold mb-2">Sanath J Shetty</p>
+                    <a href="https://www.linkedin.com/in/vaibhav-poojary-8971s?utm_source=share&utm_campaign=share_via&utm_content=profile&utm_medium=android_app" target="_blank" class="text-accent-blue hover:text-blue-300 transition duration-200 flex items-center font-medium">
+                        <svg class="w-5 h-5 mr-1" fill="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M22.23 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.46c.98 0 1.77-.77 1.77-1.73V1.73C24 .77 23.21 0 22.23 0zM7.27 20.93H3.01V9.59h4.26v11.34zM5.14 7.9c-1.38 0-2.28-.96-2.28-2.18s.9-.96 2.32-.96c1.42 0 2.29.96 2.29 2.18 0 1.22-.87 2.18-2.33 2.18zM20.93 20.93h-4.26v-5.6c0-1.34-.48-2.26-1.68-2.26-1.19 0-1.89.84-2.2 1.66-.11.29-.14.69-.14 1.09v5.11H8.38s.05-10.3 0-11.34h4.26v1.86c.55-.9 1.48-1.78 3.84-1.78 2.79 0 4.88 1.83 4.88 5.76v5.5H20.93z"/></svg>
+                        LinkedIn
+                    </a>
+                </div>
+
+                <!-- Team Member 4 -->
+                <div class="flex flex-col items-center p-4 bg-secondary-dark rounded-xl shadow-xl">
+                    <img src="https://placehold.co/100x100/3B82F6/ffffff?text=P" alt="Prathvik Profile" class="w-24 h-24 rounded-full object-cover mb-4 ring-4 ring-accent-blue transition hover:ring-blue-500/80">
+                    <p class="text-lg font-semibold mb-2">Prathvik</p>
+                    <a href="https://www.linkedin.com/in/vaibhav-poojary-8971s?utm_source=share&utm_campaign=share_via&utm_content=profile&utm_medium=android_app" target="_blank" class="text-accent-blue hover:text-blue-300 transition duration-200 flex items-center font-medium">
+                        <svg class="w-5 h-5 mr-1" fill="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M22.23 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.46c.98 0 1.77-.77 1.77-1.73V1.73C24 .77 23.21 0 22.23 0zM7.27 20.93H3.01V9.59h4.26v11.34zM5.14 7.9c-1.38 0-2.28-.96-2.28-2.18s.9-.96 2.32-.96c1.42 0 2.29.96 2.29 2.18 0 1.22-.87 2.18-2.33 2.18zM20.93 20.93h-4.26v-5.6c0-1.34-.48-2.26-1.68-2.26-1.19 0-1.89.84-2.2 1.66-.11.29-.14.69-.14 1.09v5.11H8.38s.05-10.3 0-11.34h4.26v1.86c.55-.9 1.48-1.78 3.84-1.78 2.79 0 4.88 1.83 4.88 5.76v5.5H20.93z"/></svg>
+                        LinkedIn
+                    </a>
+                </div>
+            </div>
+        </section>
+
+    </div>
+
+    <!-- JavaScript for Copy Functionality -->
+    <script>
+        /**
+         * Copies the content of a target element to the clipboard.
+         * @param {string} elementId - The ID of the <pre> element containing the code.
+         * @param {HTMLButtonElement} button - The button element that was clicked.
+         */
+        function copyCode(elementId, button) {
+            const codeElement = document.getElementById(elementId);
+            if (!codeElement) return;
+
+            // Get the text content, trim whitespace from start/end
+            const codeToCopy = codeElement.textContent.trim();
+
+            // Store original button state
+            const originalText = button.innerHTML;
+            
+            // Use modern clipboard API
+            navigator.clipboard.writeText(codeToCopy).then(() => {
+                // Success feedback
+                button.innerHTML = '<svg class="w-5 h-5 inline mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg> Copied!';
+                button.classList.remove('bg-accent-blue', 'hover:bg-blue-600');
+                button.classList.add('bg-accent-green', 'hover:bg-green-600');
+
+                // Revert button state after 2 seconds
+                setTimeout(() => {
+                    button.innerHTML = originalText;
+                    button.classList.remove('bg-accent-green', 'hover:bg-green-600');
+                    button.classList.add('bg-accent-blue', 'hover:bg-blue-600');
+                }, 2000);
+
+            }).catch(err => {
+                // Fallback for older browsers or security restrictions
+                console.error('Could not copy text: ', err);
+                
+                // Fallback using document.execCommand (reliable in iframes)
+                const tempTextArea = document.createElement('textarea');
+                tempTextArea.value = codeToCopy;
+                tempTextArea.style.position = 'fixed'; // Prevents scrolling to the bottom of the page in MS Edge.
+                document.body.appendChild(tempTextArea);
+                tempTextArea.focus();
+                tempTextArea.select();
+
+                try {
+                    document.execCommand('copy');
+                     // Success feedback for fallback
+                    button.innerHTML = '<svg class="w-5 h-5 inline mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg> Copied!';
+                    button.classList.remove('bg-accent-blue', 'hover:bg-blue-600');
+                    button.classList.add('bg-accent-green', 'hover:bg-green-600');
+                    
+                    setTimeout(() => {
+                        button.innerHTML = originalText;
+                        button.classList.remove('bg-accent-green', 'hover:bg-green-600');
+                        button.classList.add('bg-accent-blue', 'hover:bg-blue-600');
+                    }, 2000);
+                } catch (err) {
+                    console.error('Fallback copy failed: ', err);
+                } finally {
+                    document.body.removeChild(tempTextArea);
+                }
+            });
+        }
+    </script>
+</body>
+</html>
